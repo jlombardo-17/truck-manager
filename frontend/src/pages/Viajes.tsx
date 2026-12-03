@@ -270,11 +270,19 @@ const Viajes: React.FC = () => {
   const totales = viajesParaTotales.reduce(
     (acc, v) => ({
       valorUyu: acc.valorUyu + Number(v.valorViajeUyu || v.valorViaje || 0),
+      // Valor en la moneda en que se cargó cada viaje
+      valorOriginalUsd: acc.valorOriginalUsd + (v.moneda === 'USD' ? Number(v.valorViaje || 0) : 0),
+      valorOriginalUyu: acc.valorOriginalUyu + (v.moneda === 'USD' ? 0 : Number(v.valorViaje || 0)),
       ganancia: acc.ganancia + getGananciaNetaUyu(v),
       km: acc.km + Number(v.kmRecorridos || 0),
     }),
-    { valorUyu: 0, ganancia: 0, km: 0 },
+    { valorUyu: 0, valorOriginalUsd: 0, valorOriginalUyu: 0, ganancia: 0, km: 0 },
   );
+  const hayViajesUsd = viajesParaTotales.some((v) => v.moneda === 'USD');
+  const hayViajesUyu = viajesParaTotales.some((v) => v.moneda !== 'USD');
+
+  const formatUsd = (monto: number) =>
+    new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(monto);
 
   const formatViajeDate = (value?: string) => {
     if (!value) return '-';
@@ -604,8 +612,15 @@ const Viajes: React.FC = () => {
                     </span>
                   )}
                 </td>
-                <td className="valor-cell" title="Suma del valor de los viajes en UYU (los viajes en USD, a su equivalente)">
-                  {formatUyu(totales.valorUyu)}
+                <td
+                  className="valor-cell"
+                  title="Suma del valor de los viajes en la moneda en que se cargaron, y su equivalente total en UYU"
+                >
+                  {hayViajesUsd && <div>{formatUsd(totales.valorOriginalUsd)}</div>}
+                  {hayViajesUyu && <div>{formatUyu(totales.valorOriginalUyu)}</div>}
+                  {hayViajesUsd && (
+                    <div style={{ fontSize: '0.8rem', opacity: 0.8 }}>Eq. {formatUyu(totales.valorUyu)}</div>
+                  )}
                 </td>
                 <td className={`ganancia-cell ${totales.ganancia < 0 ? 'ganancia-negativa' : ''}`}>
                   {formatUyu(totales.ganancia)}
