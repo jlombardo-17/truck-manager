@@ -17,6 +17,7 @@
     "setup": "npm install && npm run install:apps"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "concurrently": "^8.2.0",
+    "railway": "^3.22.0"
   }
 }

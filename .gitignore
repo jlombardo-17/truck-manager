@@ -49,3 +49,4 @@ public/uploads/
 # Migración a Railway: credenciales y dumps locales
 .env.railway
 backups/
+.railway/.cac-migration.json

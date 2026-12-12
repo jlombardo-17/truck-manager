@@ -85,17 +85,16 @@ npm run dev
 
 ## 🚂 Deploy En Railway
 
-Este repo se despliega como 2 servicios separados en Railway:
+El repo se despliega en Railway como 3 servicios: `truck-manager-back` (NestJS), `truck-manager-front` (Vite + Nginx) y `MySQL`.
 
-1. `backend` (NestJS API)
-2. `frontend` (Vite preview)
+La configuración de build/deploy de los servicios vive en `.railway/railway.ts` (Infrastructure as Code). Después de editarlo:
 
-Cada carpeta ya incluye su archivo `railway.toml` con comandos de build/start.
+```bash
+railway config plan    # revisar cambios
+railway config apply   # aplicar
+```
 
-### Configuración recomendada
-
-1. Crear servicio backend con Root Directory = `backend`
-2. Crear servicio frontend con Root Directory = `frontend`
+Las variables de entorno no las maneja el IaC: se editan en Railway. Ver `docs/DEPLOY_RAILWAY.md` para variables, migración de base y verificación.
 
 ### Variables de entorno mínimas
 

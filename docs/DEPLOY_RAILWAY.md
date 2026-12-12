@@ -5,10 +5,22 @@ Proyecto Railway: **melodious-creativity**, entorno `production`.
 | Servicio | Qué es | URL |
 |---|---|---|
 | `MySQL` | `mysql:9.7`, base `truck_manager`, solo red privada (`mysql.railway.internal:3306`) | — |
-| `truck-manager-back` | NestJS, build con `railway.toml` de la raíz | https://truck-manager-production.up.railway.app |
+| `truck-manager-back` | NestJS, build desde la raíz del repo (`cd backend && npm ci && npm run build`) | https://truck-manager-production.up.railway.app |
 | `truck-manager-front` | Vite + Nginx (`frontend/Dockerfile`), root `/frontend` | https://truck-manager-front-production.up.railway.app |
 
 Ambos servicios despliegan desde `jlombardo-17/truck-manager` (`main`). El front solo redeploya con cambios en `/frontend/**`.
+
+## Configuración de servicios (IaC)
+
+Build, start, healthcheck, fuente y réplicas se definen en `.railway/railway.ts`. Las variables quedan fuera del IaC (`variables: { managed: false }`) y se editan en Railway.
+
+```bash
+railway link --project melodious-creativity --environment production   # una vez por máquina
+railway config plan     # revisar diferencias
+railway config apply    # aplicar
+```
+
+Requiere el paquete `railway` (devDependency en el `package.json` de la raíz: `npm install`).
 
 ## 1. Migrar la base local → Railway
 
