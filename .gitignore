@@ -45,3 +45,7 @@ Thumbs.db
 # Uploads
 uploads/
 public/uploads/
+
+# Migración a Railway: credenciales y dumps locales
+.env.railway
+backups/
