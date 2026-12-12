@@ -5,7 +5,7 @@ Proyecto Railway: **melodious-creativity**, entorno `production`.
 | Servicio | Qué es | URL |
 |---|---|---|
 | `MySQL` | `mysql:9.7`, base `truck_manager`, solo red privada (`mysql.railway.internal:3306`) | — |
-| `truck-manager-back` | NestJS, build desde la raíz del repo (`cd backend && npm ci && npm run build`) | https://truck-manager-production.up.railway.app |
+| `truck-manager-back` | NestJS, build desde la raíz del repo (`cd backend && npm ci --include=dev && npm run build`, Railpack) | https://truck-manager-production.up.railway.app |
 | `truck-manager-front` | Vite + Nginx (`frontend/Dockerfile`), root `/frontend` | https://truck-manager-front-production.up.railway.app |
 
 Ambos servicios despliegan desde `jlombardo-17/truck-manager` (`main`). El front solo redeploya con cambios en `/frontend/**`.
@@ -59,7 +59,6 @@ Opciones: `-DumpFile <archivo>`, `-SkipRailwayBackup`, `-Force` (sin confirmaci�
 |---|---|---|
 | `NODE_ENV` | `production` | |
 | `PORT` | `8080` | El dominio público apunta al 8080 |
-| `NPM_CONFIG_INCLUDE` | `dev` | Con `NODE_ENV=production`, `npm ci` omite devDependencies y `nest build` falla (`nest: not found`) |
 | `DB_HOST` | `${{MySQL.MYSQLHOST}}` | Red privada |
 | `DB_PORT` | `${{MySQL.MYSQLPORT}}` | |
 | `DB_USERNAME` | `${{MySQL.MYSQLUSER}}` | |
