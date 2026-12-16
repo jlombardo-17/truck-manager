@@ -53,6 +53,21 @@ Opciones: `-DumpFile <archivo>`, `-SkipRailwayBackup`, `-Force` (sin confirmaci�
 
 > Los usuarios también se copian: en producción se entra con los mismos usuarios/contraseñas que en local.
 
+### Llevar la base a otra computadora (Railway o local → local)
+
+1. Generar el dump en una máquina que tenga los datos:
+   - Desde la base local: `.\scripts\db\dump-local.ps1` → `backups\local-<fecha>.sql`
+   - Desde Railway (solo lectura; necesita el TCP Proxy y `.env.railway`): `.\scripts\db\dump-railway.ps1` → `backups\railway-<fecha>.sql`
+2. Copiar el `.sql` a `backups\` en la otra computadora (fuera de git: tiene datos reales y hashes de contraseñas).
+3. En la otra computadora, con MySQL 8 y `backend/.env` apuntando a `localhost`:
+
+```powershell
+.\scripts\db\restore-local.ps1                       # usa el .sql más reciente de backups\
+.\scripts\db\restore-local.ps1 -DumpFile backups\railway-<fecha>.sql
+```
+
+Si la base local ya tiene tablas, primero la respalda en `backups\local-<fecha>.sql`. Después pide confirmar con el nombre de la base, la recrea, importa el dump y muestra las filas por tabla. Opciones: `-Database <nombre>` (otra base, no la de `backend/.env`), `-SkipLocalBackup`, `-Force`.
+
 ## 2. Variables del backend (`truck-manager-back`)
 
 | Variable | Valor | Por qué |
